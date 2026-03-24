@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document - Legal Buddy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>⚖️ Legal Buddy</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/upload" class="nav-link active">Upload Document</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="upload-section">
+            <h2>Upload Your Legal Document</h2>
+            <p>Supported formats: PDF, DOCX, DOC, TXT, PNG, JPG, JPEG</p>
+
+            <div class="upload-container">
+                <div class="upload-box" id="upload-box">
+                    <div class="upload-icon">📤</div>
+                    <h3>Drag and drop your document here</h3>
+                    <p>or</p>
+                    <button class="btn" id="file-input-btn">Click to browse</button>
+                    <input type="file" id="file-input" accept=".pdf,.docx,.doc,.txt,.png,.jpg,.jpeg" style="display: none;">
+                </div>
+
+                <div id="upload-info" class="upload-info" style="display: none;">
+                    <p>File: <span id="file-name"></span></p>
+                    <p>Size: <span id="file-size"></span></p>
+                    <button class="btn btn-primary" id="upload-btn">Analyze Document</button>
+                </div>
+
+                <div id="progress-container" style="display: none;">
+                    <p>Uploading and analyzing your document...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div id="result-container" style="display: none;">
+                    <div class="result-card">
+                        <h3>✅ Document Analyzed Successfully!</h3>
+                        <p>Your document has been uploaded and analyzed.</p>
+                        <a href="#" id="view-analysis-btn" class="btn btn-primary">View Analysis</a>
+                    </div>
+                </div>
+
+                <div id="error-container" style="display: none;">
+                    <div class="error-card">
+                        <h3>❌ Upload Failed</h3>
+                        <p id="error-message"></p>
+                        <button class="btn" onclick="resetUploadForm()">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tips">
+            <h3>📋 Tips for Best Results</h3>
+            <ul>
+                <li>Upload clear, complete documents for accurate analysis</li>
+                <li>Scanned documents (PDFs, images) with readable text work best</li>
+                <li>Your document is analyzed with AI and kept private</li>
+                <li>Analysis typically completes within 30-60 seconds</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Legal Buddy</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='upload.js') }}"></script>
+</body>
+</html>

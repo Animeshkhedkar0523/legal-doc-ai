@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Buddy - Demystify Your Legal Documents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>⚖️ Legal Buddy</h1>
+                <p>AI-Powered Legal Document Analysis</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link active">Dashboard</a></li>
+                <li><a href="/upload" class="nav-link">Upload Document</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Welcome to Legal Buddy</h2>
+            <p>Transform complex legal jargon into clear, actionable insights</p>
+            <a href="/upload" class="btn btn-large">Upload Your Document</a>
+        </section>
+
+        <section class="features">
+            <h3>What We Offer</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">📄</div>
+                    <h4>Smart Analysis</h4>
+                    <p>AI-powered breakdown of complex legal documents</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚠️</div>
+                    <h4>Risk Detection</h4>
+                    <p>Identify hidden fees and unfavorable clauses</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔤</div>
+                    <h4>Term Explanations</h4>
+                    <p>Plain language definitions of legal terminology</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💬</div>
+                    <h4>Q&A Support</h4>
+                    <p>Ask questions and get contextual answers</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="documents">
+            <h3>Your Documents</h3>
+            <div id="document-list" class="document-list">
+                <p class="loading">Loading documents...</p>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h3>About Legal Buddy</h3>
+            <p>
+                Legal Buddy is an AI-powered solution designed to bridge the gap between complex legal language 
+                and everyday understanding. Using advanced Google Gemini AI, we analyze legal documents to provide:
+            </p>
+            <ul>
+                <li><strong>1-Line Summary:</strong> Quick overview of the document</li>
+                <li><strong>Key Clauses:</strong> Main points highlighted and explained</li>
+                <li><strong>Risk Assessment:</strong> Identification of unfavorable terms</li>
+                <li><strong>Action Items:</strong> What you need to do next</li>
+                <li><strong>Interactive Q&A:</strong> Ask specific questions about your document</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Legal Buddy - Empowering informed decisions through AI</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
